@@ -20,6 +20,7 @@
 .import kbdbuf_get
 .import kbdbuf_clear
 .import extapi_blink_enable
+.import memory_bank_alloc
 
 .export extapi
 
@@ -82,3 +83,4 @@ apitbl:
 	.word kbdbuf_get-1                 ; API 18
 	.word kbdbuf_clear-1               ; API 19
 	.word extapi_blink_enable-1        ; API 20
+	.word memory_bank_alloc-1          ; API 21

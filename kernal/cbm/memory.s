@@ -11,16 +11,17 @@
 
 .import nsave, nload, nclall, ngetin, nstop, nbsout, nbasin, nclrch, nckout, nchkin, nclose, nopen, nnmi, timb, key, cinv, receive_scancode_resume
 .import necop, neabort, nnirq, nnbrk, nnnmi, nncop, nnabort
+.import movetop
 .import c816_cop_emulated
 .importzp tmp2
-.export iobase, membot, memtop, restor, vector
+.export iobase, membot, memtop, rambks, restor, vector
 
 .segment "KVAR"
 
 memstr	.res 2           ; start of memory
 .assert * = $0259, error, "cc65 depends on MEMSIZ = $0259, change with caution"
 memsiz	.res 2           ; top of memory
-rambks	.res 1           ; X16: number of ram banks (0 means 256)
+rambks	.res 1           ; X16: number of ram banks available to allocate via memtop (0 means 256)
 
 .segment "MEMORY"
 
@@ -67,9 +68,13 @@ gettop	ldx memsiz
 ;
 ;carry clear--set top of memory
 ;
-settop	sta rambks
-	stx memsiz
+settop	stx memsiz
 	sty memsiz+1
+	phx
+	tax
+	jsr movetop
+	plx
+	lda rambks
 	rts
 
 ;manage bottom of memory

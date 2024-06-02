@@ -30,6 +30,8 @@ KERNAL_CORE_SOURCES = \
 	kernal/vectors.s \
 	kernal/kbdbuf.s \
 	kernal/memory.s \
+	kernal/membank.s \
+	kernal/movetop.s \
 	kernal/lzsa.s \
 	kernal/signature.s \
 	kernal/cbm/editor.s \

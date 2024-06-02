@@ -18,6 +18,7 @@
 .import __VECB0_LOAD__, __VECB0_RUN__, __VECB0_SIZE__
 .import memtop
 .import membot
+.import memory_bank_init
 .import nminv
 .import cinv
 .import cbinv
@@ -234,6 +235,8 @@ ramtas:
 	clc
 	jsr membot
 
+	; Initialize memory bank allocation code
+	jsr memory_bank_init
 ;
 ; activate bank #1 as default
 ;
